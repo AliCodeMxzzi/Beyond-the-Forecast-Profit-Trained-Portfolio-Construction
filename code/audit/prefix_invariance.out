@@ -1,0 +1,71 @@
+
+=== cutoff row 644 (2023-03-01): inputs at rows >= 644 randomised ===
+  PASS  ret/price/volume rows<c
+  FAIL  tcost_exec rows<=c
+  PASS  trade cap theta rows<=c
+  PASS  beta rows<c
+  PASS  alpha M0r rows<c
+  PASS  alpha TA rows<c
+  PASS  alpha M1-four rows<c
+  PASS  alpha M1-all rows<c
+  PASS  alpha M3-five rows<c
+  FAIL  alpha M4-crowd rows<c
+        first differing row 251 (2021-08-24), rows affected 393, max|diff| 371
+  PASS  alpha M4-raw rows<c
+  PASS  alpha M4-raw-cap rows<c
+  PASS  covariances (months starting <=c)
+  PASS  exact QP trades rows 614..644 identical (max|diff| EUR 0)
+  info: reproduces frozen T05 trades on these rows to max|diff| EUR 0.0717
+
+=== cutoff row 985 (2024-07-01): inputs at rows >= 985 randomised ===
+  PASS  ret/price/volume rows<c
+  FAIL  tcost_exec rows<=c
+  PASS  trade cap theta rows<=c
+  PASS  beta rows<c
+  PASS  alpha M0r rows<c
+  PASS  alpha TA rows<c
+  PASS  alpha M1-four rows<c
+  PASS  alpha M1-all rows<c
+  PASS  alpha M3-five rows<c
+  PASS  alpha M4-crowd rows<c
+  PASS  alpha M4-raw rows<c
+  PASS  alpha M4-raw-cap rows<c
+  PASS  covariances (months starting <=c)
+  PASS  exact QP trades rows 955..985 identical (max|diff| EUR 0)
+  info: reproduces frozen T05 trades on these rows to max|diff| EUR 0.164
+
+=== cutoff row 1241 (2025-07-01): inputs at rows >= 1241 randomised ===
+  PASS  ret/price/volume rows<c
+  FAIL  tcost_exec rows<=c
+  PASS  trade cap theta rows<=c
+  PASS  beta rows<c
+  PASS  alpha M0r rows<c
+  PASS  alpha TA rows<c
+  PASS  alpha M1-four rows<c
+  PASS  alpha M1-all rows<c
+  PASS  alpha M3-five rows<c
+  PASS  alpha M4-crowd rows<c
+  PASS  alpha M4-raw rows<c
+  PASS  alpha M4-raw-cap rows<c
+  PASS  covariances (months starting <=c)
+  PASS  exact QP trades rows 1211..1241 identical (max|diff| EUR 0)
+  info: reproduces frozen T05 trades on these rows to max|diff| EUR 0.133
+
+=== cutoff row 1392 (2026-02-02): inputs at rows >= 1392 randomised ===
+  PASS  ret/price/volume rows<c
+  FAIL  tcost_exec rows<=c
+  PASS  trade cap theta rows<=c
+  PASS  beta rows<c
+  PASS  alpha M0r rows<c
+  PASS  alpha TA rows<c
+  PASS  alpha M1-four rows<c
+  PASS  alpha M1-all rows<c
+  PASS  alpha M3-five rows<c
+  PASS  alpha M4-crowd rows<c
+  PASS  alpha M4-raw rows<c
+  PASS  alpha M4-raw-cap rows<c
+  PASS  covariances (months starting <=c)
+  PASS  exact QP trades rows 1362..1392 identical (max|diff| EUR 0)
+  info: reproduces frozen T05 trades on these rows to max|diff| EUR 0.147
+
+OVERALL: FAIL (see above)

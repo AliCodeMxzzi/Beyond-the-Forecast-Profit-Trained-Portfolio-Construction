@@ -1,0 +1,33 @@
+keys: ['allstocks', 'myday', 'price', 'tri', 'volume', 'mtbv', 'cap', 'rec', 'tcost', 'isactivenow']
+price        shape (1520, 391) NaN% 7.2  first 2020-09-01 last 2026-07-31
+tri          shape (1520, 391) NaN% 7.2  first 2020-09-01 last 2026-07-31
+volume       shape (1520, 391) NaN% 7.2  first 2020-09-01 last 2026-07-31
+mtbv         shape (1520, 391) NaN% 3.8  first 2020-09-01 last 2026-07-31
+cap          shape (1520, 391) NaN% 7.9  first 2020-09-01 last 2026-07-31
+rec          shape (1520, 391) NaN% 0.0  first 2020-09-01 last 2026-07-31
+isactivenow  shape (1520, 391) NaN% 0.0  first 2020-09-01 last 2026-07-31
+tcost        shape (1520, 391) NaN% 9.0  first 2020-09-01 last 2026-07-31
+
+[mtbv*cap] book-value jumps >2%: 3042 stock-days
+ by calendar month: {1: np.int64(637), 3: np.int64(37), 4: np.int64(8), 6: np.int64(11), 7: np.int64(4), 8: np.int64(9), 9: np.int64(37), 10: np.int64(12), 11: np.int64(7), 12: np.int64(2280)}
+ share within 3 cal. days after a quarter end: 0.609 | within 30-90 days (reporting season): 0.123
+ top jump dates: {Timestamp('2023-12-29 00:00:00'): 344, Timestamp('2022-12-30 00:00:00'): 343, Timestamp('2021-12-31 00:00:00'): 335, Timestamp('2024-12-31 00:00:00'): 324, Timestamp('2025-12-31 00:00:00'): 323, Timestamp('2023-01-02 00:00:00'): 322, Timestamp('2024-01-02 00:00:00'): 311, Timestamp('2021-12-30 00:00:00'): 159}
+
+[mtbv*price] book-value jumps >2%: 135247 stock-days
+ by calendar month: {1: np.int64(11815), 2: np.int64(11410), 3: np.int64(14975), 4: np.int64(11628), 5: np.int64(10376), 6: np.int64(10885), 7: np.int64(11696), 8: np.int64(7735), 9: np.int64(11897), 10: np.int64(11898), 11: np.int64(11816), 12: np.int64(9116)}
+ share within 3 cal. days after a quarter end: 0.049 | within 30-90 days (reporting season): 0.638
+ top jump dates: {Timestamp('2022-01-24 00:00:00'): 333, Timestamp('2023-01-02 00:00:00'): 332, Timestamp('2022-03-09 00:00:00'): 325, Timestamp('2024-01-02 00:00:00'): 319, Timestamp('2025-04-04 00:00:00'): 314, Timestamp('2022-10-04 00:00:00'): 294, Timestamp('2020-11-09 00:00:00'): 294, Timestamp('2020-09-21 00:00:00'): 288}
+
+regress dlog(mtbv) on dlog(price): [0.007 0.   ] (slope -1 => daily ratio with stale book)
+
+rec value counts (sample): {0.0: 570835, 1.0: 7551, -1.0: 7543, 2.0: 3859, -2.0: 3703, 3.0: 254, -3.0: 236, 4.0: 138}
+rec nonzero on weekends? 0.0
+
+|tri - price pct change| > 2%: 1464 stock-days (dividends/corporate actions or price errors)
+|tri| > 50% (clipped): 36  tri NaN while price present: 3
+
+active names per day: min/median/max 0 331 347 | distinct daily active sets change on 123 days
+active but price NaN: 3890 | active but tri NaN: 3890
+exit events: 679
+
+tcost NaN after ffill (filled by full-sample median): 20953 cells; first non-NaN row 2020-09-28

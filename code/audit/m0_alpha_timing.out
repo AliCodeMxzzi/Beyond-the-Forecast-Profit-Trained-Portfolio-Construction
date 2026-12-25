@@ -1,0 +1,8 @@
+alphaval vs cs_norm(mtbv[t])     corr 0.9999
+alphaval vs cs_norm(log mtbv[t]) corr 0.8997
+rows where alphaval changes most: ['2021-08-24', '2021-12-31', '2023-01-02', '2024-01-02', '2024-12-31', '2025-12-31']
+alpharev    mean cs-corr with return row t-1 -0.2597 | t -0.2771 | t+1 +0.0045 | t+2 +0.0000
+alpharec    mean cs-corr with return row t-1 +0.0266 | t +0.0242 | t+1 -0.0014 | t+2 -0.0044
+alphaval    mean cs-corr with return row t-1 +0.0109 | t +0.0113 | t+1 +0.0108 | t+2 +0.0102
+alphamom    mean cs-corr with return row t-1 +0.0147 | t +0.0143 | t+1 +0.0147 | t+2 +0.0149
+alphablend  mean cs-corr with return row t-1 -0.2145 | t -0.2316 | t+1 +0.0086 | t+2 +0.0030

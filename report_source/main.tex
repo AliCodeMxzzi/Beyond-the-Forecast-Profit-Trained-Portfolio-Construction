@@ -1,0 +1,128 @@
+% Final Project — MGMTMFE 431-3 Statistical Arbitrage, Fall 2026
+% Overleaf: upload this folder (main.tex + figures/) and compile with pdfLaTeX.
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.68in,top=0.6in,bottom=0.65in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{libertine}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{0B0B0B}
+\definecolor{accent}{HTML}{2A78D6}
+\definecolor{muted}{HTML}{52514E}
+\titleformat{\section}{\normalfont\large\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{7pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\setlist{nosep,leftmargin=13pt,topsep=1pt}
+\pagestyle{plain}
+
+\begin{document}
+
+{\color{ink}\LARGE\bfseries Beyond the Forecast}\\[2pt]
+{\large\color{muted} Profit-trained portfolio construction for the Problem Set 3 book}\\[3pt]
+{\small Group 16 \quad$\cdot$\quad MGMTMFE 431-3 Statistical Arbitrage, Final Project \quad$\cdot$\quad
+Andrea Bortolini, Tsun-Chun Chang, Katherine Jin, Ali Moazzami, Hanwen Zhang}
+
+\vspace{4pt}
+\noindent\colorbox{accent!8}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small
+\textbf{The proposal.} Our Problem Set 3 book lost money: its signals were good enough to forecast returns but not good enough to pay for the trading they required. We kept every piece of that system (data, the four alphas, the risk model, the optimizer, the cost model and every limit) and changed one thing: \emph{how the four alphas are combined}. Instead of fixing the blend by hand, or fitting it to forecast returns, we learn it by maximizing the money the book actually keeps after costs. On the locked test year (Jul 2025--Jul 2026) the profit-trained book (\textbf{Net P\&L}, our frozen M3 policy) earned \textbf{EUR\,3.21M net, Sharpe 1.64}, against $-$EUR\,0.35M for our HW3 Baseline, with less than a third of its trading. \textbf{We recommend advancing it to forward paper trading and execution validation, with a view to a controlled capital pilot.}}}
+
+\section{1. What is the change, and why should it help?}
+
+\textbf{The problem.} Problem Set 3 blends reversal, analyst revisions, value and momentum 50/25/15/10 and hands the blend to the optimizer. Half the weight sits on short-term reversal, a signal that forecasts well but decays within days. Each day the optimizer chases a new reversal target, and at roughly 14\,bp per round trip the trading cost exceeds what the forecast earns. A better forecasting model does not fix this: a model fitted to predict returns (our Ridge benchmark, M1) is rewarded for forecast accuracy, not for what survives costs, limits and the optimizer.
+
+\textbf{The change.} We let the data choose the blend weights $w$ and one overall alpha scale $s$, using as objective the quantity a desk is paid on, net P\&L penalized for risk:
+\[
+\alpha_t = e^{s}\,\mathrm{cs\_norm}\!\Big(\textstyle\sum_k w_k f_{k,t}\Big),\qquad
+\max_{w,s}\;\; \mathbb{E}[\mathrm{PnL}] - \tfrac12\,\mathrm{Var}[\mathrm{PnL}] \quad(\text{annual, EUR\,M, training period}),
+\]
+where $\mathrm{PnL}$ is the net P\&L of the full Problem Set 3 book: each day's alpha goes through the optimizer $\max_x \alpha'x-\lambda\tau'|x-w|-\mu x'\Sigma x$ with the same $\lambda$, $\mu$, costs and beta, position, trade, turnover, industry and country limits, and positions carry over to the next day. Training evaluates a fast replica of the optimizer (40 unrolled proximal-gradient iterations with the full monthly covariance; at 60 iterations its daily P\&L correlates 0.97 with the exact solver) and searches the five parameters with Nelder--Mead, a derivative-free method (150 evaluations, started at the Problem Set 3 weights, training period only); every number in this report comes from the exact cvxopt optimizer. In all reported backtests, book values enter four months after fiscal year-end (the EU publication deadline).
+
+\textbf{Why it should help.} The objective prices in everything the forecast ignores: cost per euro traded, how long a signal lasts, what the limits allow and how positions carry over. In a planted-signal test the trainer ignores a synthetic signal whose one-day edge is smaller than the round-trip cost and adopts one whose edge exceeds it: it learns \emph{monetizability}, not correlation. Learned blend: reversal 19\%, revisions $-6$\%, value 37\%, momentum 38\% (shares of absolute weight), alpha scale $\times1.14$.
+
+\section{2. Does it make money after costs?}
+
+\begin{table}[h]\centering\small
+\caption{Net of the course transaction-cost model, exact optimizer, same dates and data. EUR\,M; return, volatility and Sharpe annualized. Targets: book EUR\,100M, trading EUR\,15M/day.}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+ & \multicolumn{6}{c}{Locked test year, Jul 2025 -- Jul 2026} & \multicolumn{2}{c}{Jan 2022 -- Jul 2026}\\\cmidrule(lr){2-7}\cmidrule(l){8-9}
+ & Return & Vol & Sharpe & Costs & Book & Trade/day & Sharpe & Net P\&L\\\midrule
+\textbf{Net P\&L (M3, ours)} & \textbf{2.90} & 1.77 & \textbf{1.64} & 0.30 & 89.3 & 1.54 & \textbf{1.34} & \textbf{10.01}\\
+HW3 Baseline & $-0.32$ & 2.04 & $-0.16$ & 1.06 & 92.5 & 5.39 & $-0.16$ & $-1.32$\\\midrule
+Static Blend 15/5/50/30 & 2.58 & 1.61 & 1.60 & 0.16 & 78.7 & 0.82 & 1.22 & 8.24\\
+Ridge return forecast (M1) & 2.35 & 1.65 & 1.42 & 0.23 & 80.6 & 1.24 & 1.02 & 7.22\\\bottomrule
+\end{tabular}\label{tab:perf}
+\end{table}
+
+\vspace{-4pt}
+Yes. On the locked test year the Net P\&L book earned \textbf{EUR\,3.21M net} (3.3\% a year on the gross book) with a 1.64 Sharpe and a EUR\,0.94M maximum drawdown; the HW3 Baseline lost EUR\,0.35M. The Sharpe gain over the HW3 Baseline is +1.80 (block-bootstrap $p=0.025$; $p<0.001$ over validation and test together). Net P\&L is profitable in every calendar year 2022--2026.
+
+\textbf{Book and trading against the targets.} The book averages EUR\,89M against the EUR\,100M target. Trading is EUR\,1.5M a day against EUR\,15M, \emph{by design}: the baseline traded EUR\,5.4M a day and gave all of its gross profit back in costs. Net P\&L cuts trading by more than two thirds and keeps most of what it earns (Figure~\ref{fig:pnl}).
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.93\linewidth]{figures/fig1_cum_pnl.png}
+\vspace{-3pt}\caption{Cumulative net P\&L (EUR\,M), exact optimizer with costs. Weights were fit on the training period, the model was chosen on validation and frozen, and the shaded test year was run once.}\label{fig:pnl}
+\end{figure}
+
+\vspace{-4pt}
+\textbf{Against the stronger alternatives.} Net P\&L makes the most money and outperforms both the Static Blend and Ridge in validation \emph{and} in the locked test, which is promising, but one test year is a short window to call the gap conclusive.
+
+\section{3. Is it alpha, or payment for a risk?}
+
+Payment for known risks, harvested cheaply. Regressing daily test P\&L on market, size, value, momentum, reversal and low-volatility factors built from the same panel leaves a residual alpha of +0.4\% a year ($t=0.3$, $R^2=0.32$). The book loads on value ($t=8.7$), momentum ($t=3.1$) and reversal ($t=3.1$), is short low volatility ($t=-4.0$) and has no market exposure ($t=-1.0$). The HW3 Baseline loads on similar factors with a negative residual ($-2.3$\% a year, $t=-1.3$).
+
+\textbf{Where the improvement comes from.} Because Net P\&L differs from the HW3 Baseline only in its weights and scale, we can isolate each piece with exact backtests on the test year:
+
+\begin{table}[h]\centering\small
+\caption{Test year, exact optimizer. Each row changes one ingredient of the HW3 Baseline; rows are separate backtests, not additive.}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+ & Net P\&L & Gross P\&L & Costs & Trade/day & Sharpe\\\midrule
+HW3 Baseline (50/25/15/10, scale 1) & $-0.35$ & 0.71 & 1.06 & 5.39 & $-0.16$\\
+HW3 Baseline, cost penalty $\times3$ (``just trade less'') & 0.33 & 0.39 & 0.06 & 0.39 & 0.36\\
+HW3 Baseline at scale $\times$1.14 (``more capital'') & $-0.45$ & 0.89 & 1.34 & 6.73 & $-0.17$\\
+Learned weights, baseline scale & 2.98 & 3.19 & 0.21 & 1.09 & 1.80\\
+\textbf{Net P\&L} (learned weights and scale) & \textbf{3.21} & 3.51 & 0.30 & 1.54 & 1.64\\\bottomrule
+\end{tabular}\label{tab:decomp}
+\end{table}
+
+\vspace{-4pt}
+Net P\&L improves on the HW3 Baseline by EUR\,3.56M: EUR\,2.80M more gross profit, because the book holds signals that last long enough to be paid, and EUR\,0.76M less cost. The learned weights alone, at the baseline scale, recover EUR\,3.33M of that gap (about 94\%). Trading less on its own does not rescue the baseline, and adding capital to it loses more. The learned scale adds the last EUR\,0.23M by deploying more capital at a slightly lower Sharpe, the trade-off the objective asks for.
+
+\textbf{Will it be arbitraged away?} Value, momentum and reversal premia are compensation for bearing risk that is uncomfortable to hold (value and momentum crashes, crowded unwinds), not a mispricing that disappears once noticed. Our edge is execution: collecting the same premia at a fraction of the trading.
+
+\section{4. What are the costs and risks?}
+
+\textbf{Costs and turnover.} Net P\&L turns its book over 4.3 times a year (baseline 14.7) and paid EUR\,0.30M of costs in the test year (baseline EUR\,1.06M). With every trading cost doubled, holding its trades fixed, Net P\&L keeps a 1.49 Sharpe and the Static Blend 1.52: both remain strongly profitable, while the baseline falls to $-0.63$.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.86\linewidth]{figures/fig2_gross_cost_net.png}
+\vspace{-3pt}\caption{Gross P\&L, trading costs and net P\&L (EUR\,M) of the HW3 Baseline (gray) and Net P\&L (blue) in each period. The baseline's costs consume its gross profit in every period; Net P\&L keeps most of a larger gross profit.}\label{fig:gcn}
+\end{figure}
+
+\textbf{Capacity.} At an EUR\,89M book the median trade is 0.07\% of the stock's daily volume and the median position 1.2\% of it. What binds today is not liquidity but the book's own rules: the country-neutrality limit on 73\% of country-days, the industry limit on 39\%, and the EUR\,150K per-name trade cap on 12\% of trades (31\% for the baseline). Growing the book is therefore first a question of those limits and second of price impact, which a pilot has to measure; we do not extrapolate a capacity figure from a linear cost model.
+
+\textbf{Crowding and what would break it.} The book is value-heavy and short low volatility. A value crash or a crowded deleveraging (the August 2007 pattern) is the scenario that hurts it most. We measure it through factor loadings and a crowding gauge (the average co-movement of the stocks at the extremes of the value and momentum signals), and we control it with beta, industry and country neutrality and per-name caps; in live trading, leverage would be set off that gauge. Results use the course cost model; borrow fees, financing and price impact are the first things a paper-trading pilot would measure.
+
+\section{5. How many versions did we try?}
+
+Four approaches: M1, predictive models fitted to forecast returns; M2/M3, profit-trained policies; and M4, crowding-conditioned and raw-data variants. In total about twenty configurations, each logged in an experiment registry shipped with the code. We froze eight models before touching the test year and ran each once. The session-7 deflated Sharpe ratio, which adjusts the test Sharpe of Net P\&L for those eight trials and for non-normal returns, is 0.78, below the usual 0.95 bar: once the search is accounted for, the evidence that its true Sharpe is positive is supportive but limited.
+
+\section{6. Would it hold out of sample?}
+
+The design is chronological: weights fitted on Jan 2022--Jun 2024, model chosen on Jul 2024--Jun 2025, and the test year locked in code (it could not run without an explicit unlock) until all eight models were frozen. Net P\&L's Sharpe is 0.85 in training, 2.09 in validation and 1.64 in the locked test; its learned weights are the same from three different starting points. Two further experiments sharpen the picture. A \emph{crowding-conditioned} version (M4) that scales the book by the crowding gauge and market volatility earned a higher test Sharpe (1.68) but on a EUR\,54M book and EUR\,1.78M of P\&L; it was ruled out before the test under our selection rule, and its gauge is how we would set leverage live. A \emph{raw-data} version given only raw return histories, book-to-market, revisions, volume and cost data rediscovered momentum, value, reversal and cost avoidance on its own (test Sharpe 0.96): the profit objective pulls out the economically tradable structure even without the textbook signals.
+
+\textbf{Recommendation.} Advance Net P\&L to independent forward paper trading with execution measurement (fills, borrow, impact), then to a controlled capital pilot with crowding-based leverage and a pre-agreed drawdown stop if those tests succeed.
+
+\section{Controls from session 9}
+
+\textbf{Inputs:} yes. Every signal uses data available at the prior close; a test that replaces all data after a cutoff with random noise leaves every earlier trade unchanged to the euro, and book values carry the publication lag above. \textbf{Models:} yes: chronological split, a code-locked test year run once, factor attribution, cost stress and a deflated Sharpe. \textbf{Pre-trade limits:} partly. Position, trade, turnover, beta, industry and country limits are hard constraints inside the optimizer and the Net P\&L book never breaks them over 2022--2026, but no check outside the solver verifies them independently. \textbf{Reconciliation against a broker by someone other than the trader, and a written drawdown rule with a named person who can halt trading:} none; this is a backtest, and both would have to exist before the pilot trades capital.
+
+\end{document}

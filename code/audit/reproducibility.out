@@ -1,0 +1,8 @@
+M0r         max|diff| 6.28e-03  corr 1.000000
+TA          max|diff| 4.77e-07  corr 1.000000
+M1-four     max|diff| 2.38e-07  corr 1.000000
+M1-all      max|diff| 2.38e-07  corr 1.000000
+M3-five     max|diff| 2.38e-07  corr 1.000000
+M4-crowd    max|diff| 1.91e-06  corr 1.000000
+M4-raw      max|diff| 0.00e+00  corr 1.000000
+M4-raw-cap  max|diff| 0.00e+00  corr 1.000000

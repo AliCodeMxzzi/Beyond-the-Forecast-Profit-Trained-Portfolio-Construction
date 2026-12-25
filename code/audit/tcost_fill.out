@@ -1,0 +1,6 @@
+full-sample median used for fill: 7.2 bp; filled cells in backtest rows: 6316
+  T01_M0r     share of traded EUR at filled-cost cells: full 0.000%  test 0.000%  cost charged there EUR 0
+  T02_TA      share of traded EUR at filled-cost cells: full 0.000%  test 0.000%  cost charged there EUR 0
+  T03_M1four  share of traded EUR at filled-cost cells: full 0.000%  test 0.000%  cost charged there EUR 0
+  T05_M3five  share of traded EUR at filled-cost cells: full 0.000%  test 0.000%  cost charged there EUR 0
+filled cost cells in backtest rows: 6316 | of which active the previous day (tradable): 0 | theta (trade cap) > 0 there: 257

@@ -1,0 +1,39 @@
+1) accounting reconciliation (rows t0..end)
+  T01_M0r       |gross-recalc| 2.5e-02  |cost-recalc| 4.4e-05  |pnl-(gross-cost)| 0.0e+00  |W recursion| 1.3e-01 (float32 storage)  SR recalc -0.1114 vs json -0.1114  book recalc 92.91 vs 92.91
+  T02_TA        |gross-recalc| 2.1e-02  |cost-recalc| 2.0e-05  |pnl-(gross-cost)| 0.0e+00  |W recursion| 1.2e-01 (float32 storage)  SR recalc 1.6369 vs json 1.6369  book recalc 82.50 vs 82.50
+  T03_M1four    |gross-recalc| 1.7e-02  |cost-recalc| 2.7e-05  |pnl-(gross-cost)| 0.0e+00  |W recursion| 1.2e-01 (float32 storage)  SR recalc 1.5209 vs json 1.5209  book recalc 82.67 vs 82.67
+  T04_M1all     |gross-recalc| 1.6e-02  |cost-recalc| 2.2e-05  |pnl-(gross-cost)| 0.0e+00  |W recursion| 1.2e-01 (float32 storage)  SR recalc 1.5893 vs json 1.5893  book recalc 82.35 vs 82.35
+  T05_M3five    |gross-recalc| 1.9e-02  |cost-recalc| 2.4e-05  |pnl-(gross-cost)| 0.0e+00  |W recursion| 1.2e-01 (float32 storage)  SR recalc 1.7176 vs json 1.7176  book recalc 91.89 vs 91.89
+  T06_M4crowd   |gross-recalc| 3.9e-02  |cost-recalc| 5.0e-05  |pnl-(gross-cost)| 0.0e+00  |W recursion| 1.2e-01 (float32 storage)  SR recalc 1.9668 vs json 1.9668  book recalc 57.83 vs 57.83
+  T07_M4raw     |gross-recalc| 8.0e-03  |cost-recalc| 2.0e-05  |pnl-(gross-cost)| 0.0e+00  |W recursion| 1.2e-01 (float32 storage)  SR recalc 1.0273 vs json 1.0273  book recalc 45.79 vs 45.79
+  T08_M4rawcap  |gross-recalc| 1.2e-02  |cost-recalc| 3.6e-05  |pnl-(gross-cost)| 0.0e+00  |W recursion| 1.2e-01 (float32 storage)  SR recalc 0.5948 vs json 0.5948  book recalc 85.71 vs 85.71
+
+2) hard constraints on planned positions x = W_{t-1} + trade_t, test rows (violations / checks)
+  T01_M0r       trade>theta 0  turnover>15M 0  position cap breach increased by trade 0  inactive name increased 0  industry>0.3M 0  country>0.1M 0  max|beta'x| EUR 1
+  T02_TA        trade>theta 0  turnover>15M 0  position cap breach increased by trade 0  inactive name increased 0  industry>0.3M 0  country>0.1M 0  max|beta'x| EUR 0
+  T03_M1four    trade>theta 0  turnover>15M 0  position cap breach increased by trade 0  inactive name increased 0  industry>0.3M 0  country>0.1M 0  max|beta'x| EUR 0
+  T04_M1all     trade>theta 0  turnover>15M 0  position cap breach increased by trade 0  inactive name increased 0  industry>0.3M 0  country>0.1M 0  max|beta'x| EUR 1
+  T05_M3five    trade>theta 0  turnover>15M 0  position cap breach increased by trade 0  inactive name increased 0  industry>0.3M 0  country>0.1M 0  max|beta'x| EUR 1
+  T06_M4crowd   trade>theta 0  turnover>15M 0  position cap breach increased by trade 0  inactive name increased 0  industry>0.3M 0  country>0.1M 0  max|beta'x| EUR 0
+  T07_M4raw     trade>theta 0  turnover>15M 0  position cap breach increased by trade 0  inactive name increased 0  industry>0.3M 0  country>0.1M 0  max|beta'x| EUR 0
+  T08_M4rawcap  trade>theta 0  turnover>15M 0  position cap breach increased by trade 0  inactive name increased 0  industry>0.3M 0  country>0.1M 0  max|beta'x| EUR 0
+
+3) frozen hashes
+  TA                   PASS
+  M1-four              PASS
+  M1-all               PASS
+  M3-five (CANDIDATE)  PASS
+  M4 (crowding)        PASS
+  M4-raw (original)    PASS
+  M4-raw-cap           PASS
+
+4) registry: first time any run touched the test period
+          id                time stage
+   T07_M4raw 2026-11-28T19:12:58  full
+   T04_M1all 2026-11-28T19:13:21  full
+      T02_TA 2026-11-28T19:13:24  full
+  T03_M1four 2026-11-28T19:13:45  full
+ T06_M4crowd 2026-11-28T19:13:52  full
+  T05_M3five 2026-11-28T19:13:55  full
+     T01_M0r 2026-11-28T19:13:55  full
+T08_M4rawcap 2026-11-28T19:14:01  full

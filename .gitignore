@@ -1,0 +1,41 @@
+# Course data and files built from it (not to be published)
+code/hw3_input*.pickle
+code/calibration_parameters*.csv
+code/materials/
+code/data_meta/
+code/results/frozen/*.npy
+code/audit/data_errors_detail.out
+code/audit/mtbv_vintage.out
+
+# Files the code generates again
+code/results/*.pkl
+code/results/alphas_lag*/
+
+# Personal notes
+Script_*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# LaTeX build files
+*.aux
+*.log
+*.nav
+*.out.ps
+*.snm
+*.toc
+*.synctex.gz
+report_source/*.out
+slides_source/*.out
+report_source/main.pdf
+slides_source/main.pdf
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

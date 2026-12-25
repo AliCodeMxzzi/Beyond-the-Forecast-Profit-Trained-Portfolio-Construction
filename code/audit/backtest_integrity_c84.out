@@ -1,0 +1,19 @@
+1) accounting reconciliation (rows t0..end)
+  C84_M0r       |gross-recalc| 2.9e-02  |cost-recalc| 3.7e-05  |pnl-(gross-cost)| 0.0e+00  |W recursion| 1.3e-01 (float32 storage)  SR recalc -0.1563 vs json -0.1563  book recalc 92.50 vs 92.50
+  C84_TA        |gross-recalc| 1.2e-02  |cost-recalc| 1.9e-05  |pnl-(gross-cost)| 0.0e+00  |W recursion| 1.2e-01 (float32 storage)  SR recalc 1.6046 vs json 1.6046  book recalc 78.73 vs 78.73
+  C84_M1-four   |gross-recalc| 1.3e-02  |cost-recalc| 2.3e-05  |pnl-(gross-cost)| 0.0e+00  |W recursion| 1.3e-01 (float32 storage)  SR recalc 1.4248 vs json 1.4248  book recalc 80.59 vs 80.59
+  C84_M1-all    |gross-recalc| 1.4e-02  |cost-recalc| 2.3e-05  |pnl-(gross-cost)| 0.0e+00  |W recursion| 1.2e-01 (float32 storage)  SR recalc 1.5219 vs json 1.5219  book recalc 80.39 vs 80.39
+  C84_M3-five   |gross-recalc| 2.3e-02  |cost-recalc| 2.4e-05  |pnl-(gross-cost)| 0.0e+00  |W recursion| 1.2e-01 (float32 storage)  SR recalc 1.6440 vs json 1.6440  book recalc 89.30 vs 89.30
+  C84_M4-crowd  |gross-recalc| 1.7e-02  |cost-recalc| 4.1e-05  |pnl-(gross-cost)| 0.0e+00  |W recursion| 1.2e-01 (float32 storage)  SR recalc 1.6782 vs json 1.6782  book recalc 53.76 vs 53.76
+  C84_M4-raw    |gross-recalc| 1.0e-02  |cost-recalc| 1.2e-05  |pnl-(gross-cost)| 0.0e+00  |W recursion| 1.0e-01 (float32 storage)  SR recalc 0.9601 vs json 0.9601  book recalc 44.73 vs 44.73
+  C84_M4-raw-cap |gross-recalc| 1.3e-02  |cost-recalc| 3.1e-05  |pnl-(gross-cost)| 0.0e+00  |W recursion| 1.3e-01 (float32 storage)  SR recalc 0.8169 vs json 0.8169  book recalc 83.75 vs 83.75
+
+2) hard constraints on planned positions x = W_{t-1} + trade_t, ALL backtest rows 2022-01..2026-07
+  C84_M0r       trade>theta 0  turnover>15M 0  position cap breach increased by trade 0  inactive name increased 0  industry>0.3M 8  country>0.1M 4  max|beta'x| EUR 1
+  C84_TA        trade>theta 0  turnover>15M 0  position cap breach increased by trade 0  inactive name increased 0  industry>0.3M 0  country>0.1M 0  max|beta'x| EUR 1
+  C84_M1-four   trade>theta 0  turnover>15M 0  position cap breach increased by trade 0  inactive name increased 0  industry>0.3M 0  country>0.1M 0  max|beta'x| EUR 1
+  C84_M1-all    trade>theta 0  turnover>15M 0  position cap breach increased by trade 0  inactive name increased 0  industry>0.3M 0  country>0.1M 0  max|beta'x| EUR 1
+  C84_M3-five   trade>theta 0  turnover>15M 0  position cap breach increased by trade 0  inactive name increased 0  industry>0.3M 0  country>0.1M 0  max|beta'x| EUR 1
+  C84_M4-crowd  trade>theta 0  turnover>15M 0  position cap breach increased by trade 0  inactive name increased 0  industry>0.3M 29  country>0.1M 4  max|beta'x| EUR 1
+  C84_M4-raw    trade>theta 0  turnover>15M 0  position cap breach increased by trade 0  inactive name increased 0  industry>0.3M 0  country>0.1M 0  max|beta'x| EUR 0
+  C84_M4-raw-cap trade>theta 0  turnover>15M 0  position cap breach increased by trade 0  inactive name increased 0  industry>0.3M 36  country>0.1M 10  max|beta'x| EUR 1
